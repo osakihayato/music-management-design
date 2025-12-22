@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>楽曲一覧</title>
+</head>
+<body>
+    <h1>楽曲一覧</h1>
+    <a href="/songs/add">新規登録</a>
+    <table border="1">
+        <tr>
+            <th>曲名</th>
+            <th>アーティスト</th>
+            <th>アルバム</th>
+            <th>お気に入り</th>
+            <th>操作</th>
+        </tr>
+        <tr th:each="song : ${songs}">
+            <td th:text="${song.name}"></td>
+            <td th:text="${song.artistName}"></td>
+            <td th:text="${song.albumName}"></td>
+            <td>
+                <form th:action="@{/favorites/toggle/{songId}(songId=${song.id})}" method="post" style="display:inline;">
+                    <input type="checkbox" th:checked="${song.userIsFavorite}" onchange="this.form.submit()">
+                </form>
+            </td>
+            <td>
+                <a th:href="@{/songs/edit/{id}(id=${song.id})}">編集</a>
+                <form th:action="@{/songs/delete/{id}(id=${song.id})}" method="post" style="display:inline;">
+                    <button type="submit" onclick="return confirm('削除しますか？')">削除</button>
+                </form>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

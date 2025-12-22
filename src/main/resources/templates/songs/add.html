@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>楽曲登録</title>
+</head>
+<body>
+    <h1>楽曲登録</h1>
+    <form th:action="@{/songs}" method="post" th:object="${song}">
+        <label>曲名: <input type="text" th:field="*{name}" required></label><br>
+        <label>アーティスト: <input type="text" th:field="*{artistName}" required></label><br>
+        <label>アルバム:
+            <select th:field="*{albumId}" required>
+                <option th:each="album : ${albums}" th:value="${album.id}" th:text="${album.name}"></option>
+            </select>
+        </label><br>
+        <button type="submit">登録</button>
+    </form>
+    <a href="/">戻る</a>
+</body>
+</html>
